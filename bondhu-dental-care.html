@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বন্ধু ডেন্টাল কেয়ার - ফলোআপ ম্যানেজমেন্ট</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Raleway:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0a9e8f;
+    --teal-dark: #077a6e;
+    --teal-light: #e0f5f3;
+    --mint: #d4f0eb;
+    --coral: #ff6b6b;
+    --coral-light: #fff0f0;
+    --gold: #f5a623;
+    --gold-light: #fff8ec;
+    --navy: #1a2e44;
+    --slate: #4a6274;
+    --smoke: #f4f7f9;
+    --white: #ffffff;
+    --border: #dde8ee;
+    --text: #1a2e44;
+    --sub: #6b8497;
+    --success: #27ae60;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --shadow: 0 4px 24px rgba(10,158,143,0.10);
+    --shadow-md: 0 8px 32px rgba(10,158,143,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: var(--smoke);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 240px;
+    background: var(--navy);
+    display: flex; flex-direction: column;
+    z-index: 100;
+  }
+  .sidebar-logo {
+    padding: 28px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .logo-icon {
+    width: 44px; height: 44px; background: var(--teal);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 10px;
+  }
+  .logo-title {
+    font-family: 'Raleway', sans-serif;
+    font-size: 15px; font-weight: 800; color: #fff; line-height: 1.2;
+  }
+  .logo-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+  .nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px; border-radius: 10px;
+    font-size: 14px; color: rgba(255,255,255,0.6);
+    cursor: pointer; transition: all 0.2s;
+    border: none; background: none; width: 100%; text-align: left;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+  .nav-item.active { background: var(--teal); color: #fff; }
+  .nav-item .ni { font-size: 18px; }
+
+  .sidebar-footer {
+    padding: 16px; border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 12px; color: rgba(255,255,255,0.3); text-align: center;
+  }
+
+  /* MAIN */
+  .main { margin-left: 240px; min-height: 100vh; }
+
+  /* TOPBAR */
+  .topbar {
+    background: #fff; padding: 16px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .topbar-title { font-size: 20px; font-weight: 700; color: var(--navy); }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .btn {
+    padding: 9px 18px; border-radius: 8px; border: none;
+    font-family: 'Hind Siliguri', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 7px;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn-outline { background: #fff; color: var(--teal); border: 1.5px solid var(--teal); }
+  .btn-outline:hover { background: var(--teal-light); }
+  .btn-sm { padding: 6px 12px; font-size: 13px; }
+  .btn-danger { background: var(--coral); color: #fff; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-gold { background: var(--gold); color: #fff; }
+
+  /* CONTENT */
+  .content { padding: 28px; }
+
+  /* STATS ROW */
+  .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 28px; }
+  .stat-card {
+    background: #fff; border-radius: 14px; padding: 20px;
+    box-shadow: var(--shadow); display: flex; align-items: center; gap: 16px;
+    border: 1px solid var(--border);
+  }
+  .stat-icon {
+    width: 50px; height: 50px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+  }
+  .stat-icon.teal { background: var(--teal-light); }
+  .stat-icon.coral { background: var(--coral-light); }
+  .stat-icon.gold { background: var(--gold-light); }
+  .stat-icon.mint { background: var(--mint); }
+  .stat-num { font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--sub); margin-top: 4px; }
+
+  /* GRID LAYOUT */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .grid-full { margin-bottom: 20px; }
+
+  /* CARDS */
+  .card {
+    background: #fff; border-radius: 14px; border: 1px solid var(--border);
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .card-header {
+    padding: 18px 22px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 22px; }
+
+  /* FORM */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1/-1; }
+  label { font-size: 13px; font-weight: 600; color: var(--slate); }
+  input, select, textarea {
+    padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'Hind Siliguri', sans-serif; font-size: 14px; color: var(--text);
+    background: var(--smoke); transition: border 0.2s, background 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--teal); background: #fff;
+    box-shadow: 0 0 0 3px rgba(10,158,143,0.1);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* FOLLOW-UP OPTIONS */
+  .followup-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .fo-btn {
+    padding: 7px 14px; border-radius: 20px; border: 1.5px solid var(--border);
+    background: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
+    color: var(--slate); transition: all 0.2s;
+    font-family: 'Hind Siliguri', sans-serif;
+  }
+  .fo-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
+  .fo-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+  /* BADGE */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  }
+  .badge-green { background: #e8f8ef; color: var(--success); }
+  .badge-yellow { background: #fff8e6; color: var(--warning); }
+  .badge-red { background: #fef0f0; color: var(--danger); }
+  .badge-blue { background: #eef4ff; color: #3b82f6; }
+  .badge-gray { background: #f0f0f0; color: #888; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead tr { background: var(--smoke); }
+  th { padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 700; color: var(--sub); text-transform: uppercase; letter-spacing: 0.5px; }
+  td { padding: 13px 16px; border-bottom: 1px solid var(--border); color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--smoke); }
+
+  .patient-name { font-weight: 600; color: var(--navy); }
+  .patient-phone { font-size: 13px; color: var(--sub); }
+
+  /* ACTION BUTTONS */
+  .action-btns { display: flex; gap: 6px; }
+  .icon-btn {
+    width: 32px; height: 32px; border-radius: 8px; border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 15px; transition: all 0.2s;
+  }
+  .icon-btn.green { background: #e8f8ef; color: var(--success); }
+  .icon-btn.green:hover { background: var(--success); color: #fff; }
+  .icon-btn.blue { background: #eef4ff; color: #3b82f6; }
+  .icon-btn.blue:hover { background: #3b82f6; color: #fff; }
+  .icon-btn.red { background: #fef0f0; color: var(--danger); }
+  .icon-btn.red:hover { background: var(--danger); color: #fff; }
+  .icon-btn.gold { background: var(--gold-light); color: var(--gold); }
+  .icon-btn.gold:hover { background: var(--gold); color: #fff; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+    display: none; align-items: center; justify-content: center; z-index: 200;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; width: 520px; max-width: 95vw;
+    max-height: 90vh; overflow-y: auto;
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity:0; transform: scale(0.95) translateY(16px); }
+    to { opacity:1; transform: scale(1) translateY(0); }
+  }
+  .modal-header {
+    padding: 22px 26px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-title { font-size: 17px; font-weight: 700; color: var(--navy); }
+  .modal-close {
+    width: 32px; height: 32px; border-radius: 8px; border: none; background: var(--smoke);
+    font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    color: var(--sub);
+  }
+  .modal-close:hover { background: var(--coral-light); color: var(--danger); }
+  .modal-body { padding: 24px 26px; }
+  .modal-footer {
+    padding: 16px 26px; border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 10px;
+  }
+
+  /* TABS */
+  .tabs { display: flex; gap: 4px; background: var(--smoke); border-radius: 10px; padding: 4px; margin-bottom: 20px; }
+  .tab {
+    flex: 1; padding: 9px; border: none; border-radius: 8px; background: none;
+    font-family: 'Hind Siliguri', sans-serif; font-size: 14px; font-weight: 600;
+    color: var(--sub); cursor: pointer; transition: all 0.2s;
+  }
+  .tab.active { background: #fff; color: var(--teal); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+  /* CALL LOG */
+  .call-log { display: flex; flex-direction: column; gap: 10px; }
+  .call-entry {
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 14px;
+    transition: border 0.2s;
+  }
+  .call-entry:hover { border-color: var(--teal); }
+  .call-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .call-date { font-size: 12px; font-weight: 600; color: var(--teal); }
+  .call-note { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .call-next { font-size: 12px; color: var(--gold); font-weight: 600; margin-top: 6px; }
+
+  /* TODAY ALERTS */
+  .alert-list { display: flex; flex-direction: column; gap: 10px; }
+  .alert-item {
+    padding: 14px; border-radius: 10px; border-left: 4px solid var(--teal);
+    background: var(--teal-light); display: flex; align-items: center; gap: 12px;
+  }
+  .alert-item.urgent { border-color: var(--danger); background: var(--coral-light); }
+  .alert-item.done { border-color: #ccc; background: #f8f8f8; opacity: 0.7; }
+  .alert-avatar {
+    width: 38px; height: 38px; border-radius: 50%; background: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+  .alert-info { flex: 1; }
+  .alert-name { font-weight: 600; font-size: 14px; color: var(--navy); }
+  .alert-detail { font-size: 12px; color: var(--sub); margin-top: 2px; }
+
+  /* SEARCH BAR */
+  .search-bar {
+    display: flex; gap: 10px; margin-bottom: 16px; align-items: center;
+  }
+  .search-input-wrap { position: relative; flex: 1; }
+  .search-input-wrap input { padding-left: 38px; width: 100%; background: #fff; }
+  .search-icon {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    font-size: 16px; color: var(--sub);
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    background: var(--navy); color: #fff; padding: 14px 20px;
+    border-radius: 10px; font-size: 14px; font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+    transform: translateY(100px); opacity: 0; transition: all 0.3s;
+    box-shadow: var(--shadow-md);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-left: 4px solid var(--success); }
+  .toast.warning { border-left: 4px solid var(--warning); }
+
+  /* SECTION HIDDEN */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center; padding: 48px 20px; color: var(--sub);
+  }
+  .empty-state .es-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state .es-title { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+  /* HIGHLIGHT DATE */
+  .date-result {
+    padding: 10px 14px; background: var(--teal-light); border-radius: 8px;
+    border: 1.5px solid var(--teal); margin-top: 10px; display: none;
+    font-size: 14px; color: var(--teal-dark); font-weight: 600;
+  }
+
+  /* RESPONSIVE SMALL */
+  @media (max-width: 900px) {
+    .sidebar { width: 200px; }
+    .main { margin-left: 200px; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🦷</div>
+    <div class="logo-title">বন্ধু ডেন্টাল কেয়ার</div>
+    <div class="logo-sub">ফলোআপ ম্যানেজমেন্ট সিস্টেম</div>
+  </div>
+  <nav class="nav">
+    <button class="nav-item active" onclick="showSection('dashboard',this)">
+      <span class="ni">📊</span> ড্যাশবোর্ড
+    </button>
+    <button class="nav-item" onclick="showSection('patients',this)">
+      <span class="ni">👥</span> রোগীর তালিকা
+    </button>
+    <button class="nav-item" onclick="showSection('followups',this)">
+      <span class="ni">📅</span> ফলোআপ তালিকা
+    </button>
+    <button class="nav-item" onclick="showSection('today',this)">
+      <span class="ni">🔔</span> আজকের ফলোআপ
+    </button>
+    <button class="nav-item" onclick="showSection('addpatient',this)">
+      <span class="ni">➕</span> নতুন রোগী যোগ
+    </button>
+  </nav>
+  <div class="sidebar-footer">ভার্সন ১.০ · ২০২৫</div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-title" id="page-title">📊 ড্যাশবোর্ড</div>
+    <div class="topbar-right">
+      <button class="btn btn-outline btn-sm" onclick="exportExcel()">⬇️ এক্সেল ডাউনলোড</button>
+      <button class="btn btn-primary btn-sm" onclick="openAddModal()">＋ নতুন রোগী</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="section active" id="section-dashboard">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon teal">🦷</div>
+          <div>
+            <div class="stat-num" id="stat-total">0</div>
+            <div class="stat-label">মোট রোগী</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon coral">🔔</div>
+          <div>
+            <div class="stat-num" id="stat-today">0</div>
+            <div class="stat-label">আজকের ফলোআপ</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon gold">⏳</div>
+          <div>
+            <div class="stat-num" id="stat-pending">0</div>
+            <div class="stat-label">মিস হওয়া ফলোআপ</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon mint">✅</div>
+          <div>
+            <div class="stat-num" id="stat-done">0</div>
+            <div class="stat-label">সম্পন্ন ফলোআপ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- TODAY ALERTS -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔔 আজকের ফলোআপ</div>
+            <span class="badge badge-red" id="today-count-badge">0</span>
+          </div>
+          <div class="card-body">
+            <div class="alert-list" id="dash-today-list">
+              <div class="empty-state">
+                <div class="es-icon">🎉</div>
+                <div class="es-title">আজ কোনো ফলোআপ নেই</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK ADD -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">➕ দ্রুত রোগী যোগ</div>
+          </div>
+          <div class="card-body">
+            <div class="form-group" style="margin-bottom:12px">
+              <label>রোগীর নাম *</label>
+              <input type="text" id="q-name" placeholder="রোগীর পূর্ণ নাম">
+            </div>
+            <div class="form-group" style="margin-bottom:12px">
+              <label>মোবাইল নম্বর *</label>
+              <input type="tel" id="q-phone" placeholder="01XXXXXXXXX">
+            </div>
+            <div class="form-group" style="margin-bottom:14px">
+              <label>চিকিৎসার ধরন</label>
+              <input type="text" id="q-treatment" placeholder="যেমন: রুট ক্যানেল, স্কেলিং...">
+            </div>
+            <div class="form-group" style="margin-bottom:10px">
+              <label>ফলোআপ সময় নির্বাচন করুন</label>
+              <div class="followup-options" id="q-fo">
+                <button class="fo-btn" onclick="selectFO(this,'10')">১০ দিন</button>
+                <button class="fo-btn" onclick="selectFO(this,'20')">২০ দিন</button>
+                <button class="fo-btn" onclick="selectFO(this,'30')">১ মাস</button>
+                <button class="fo-btn" onclick="selectFO(this,'60')">২ মাস</button>
+                <button class="fo-btn" onclick="selectFO(this,'90')">৩ মাস</button>
+                <button class="fo-btn" onclick="selectFO(this,'custom')">কাস্টম</button>
+              </div>
+              <input type="number" id="q-custom-days" placeholder="কাস্টম দিন সংখ্যা" style="margin-top:8px;display:none">
+              <div class="date-result" id="q-date-result"></div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:6px" onclick="quickAdd()">✅ রোগী যোগ করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT PATIENTS -->
+      <div class="card grid-full">
+        <div class="card-header">
+          <div class="card-title">🕐 সাম্প্রতিক রোগী</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>নাম</th>
+                <th>মোবাইল</th>
+                <th>চিকিৎসা</th>
+                <th>পরবর্তী ফলোআপ</th>
+                <th>অবস্থা</th>
+                <th>একশন</th>
+              </tr>
+            </thead>
+            <tbody id="recent-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PATIENTS ===== -->
+    <div class="section" id="section-patients">
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="নাম বা মোবাইল নম্বর দিয়ে খুঁজুন..." oninput="searchPatients(this.value)">
+        </div>
+        <button class="btn btn-outline" onclick="exportExcel()">⬇️ সব নম্বর ডাউনলোড</button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">👥 সকল রোগীর তালিকা</div>
+          <span class="badge badge-blue" id="patient-count-badge">0 জন</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>নাম</th>
+                <th>মোবাইল</th>
+                <th>ঠিকানা</th>
+                <th>চিকিৎসা</th>
+                <th>পরবর্তী ফলোআপ</th>
+                <th>অবস্থা</th>
+                <th>একশন</th>
+              </tr>
+            </thead>
+            <tbody id="patients-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOLLOWUP LIST ===== -->
+    <div class="section" id="section-followups">
+      <div class="tabs">
+        <button class="tab active" onclick="filterFollowup('all',this)">সব ফলোআপ</button>
+        <button class="tab" onclick="filterFollowup('today',this)">আজ</button>
+        <button class="tab" onclick="filterFollowup('missed',this)">মিস হওয়া</button>
+        <button class="tab" onclick="filterFollowup('upcoming',this)">আসছে</button>
+        <button class="tab" onclick="filterFollowup('done',this)">সম্পন্ন</button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📅 ফলোআপ তালিকা</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>নাম</th>
+                <th>মোবাইল</th>
+                <th>ফলোআপ তারিখ</th>
+                <th>চিকিৎসা</th>
+                <th>অবস্থা</th>
+                <th>একশন</th>
+              </tr>
+            </thead>
+            <tbody id="followup-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TODAY ===== -->
+    <div class="section" id="section-today">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔔 আজকের ফলোআপ তালিকা</div>
+          <span id="today-date-label" class="badge badge-blue"></span>
+        </div>
+        <div class="card-body">
+          <div class="alert-list" id="today-full-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ADD PATIENT ===== -->
+    <div class="section" id="section-addpatient">
+      <div class="card" style="max-width:700px;margin:0 auto">
+        <div class="card-header">
+          <div class="card-title">➕ নতুন রোগী যোগ করুন</div>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>রোগীর নাম *</label>
+              <input type="text" id="f-name" placeholder="রোগীর পূর্ণ নাম লিখুন">
+            </div>
+            <div class="form-group">
+              <label>মোবাইল নম্বর *</label>
+              <input type="tel" id="f-phone" placeholder="01XXXXXXXXX">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label>ঠিকানা</label>
+              <input type="text" id="f-address" placeholder="গ্রাম / এলাকা / শহর">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>চিকিৎসার ধরন</label>
+              <select id="f-treatment">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option>রুট ক্যানেল</option>
+                <option>স্কেলিং</option>
+                <option>দাঁত তোলা</option>
+                <option>ক্যাপ/ক্রাউন</option>
+                <option>ব্রেস</option>
+                <option>ফিলিং</option>
+                <option>এক্স-রে</option>
+                <option>অন্যান্য</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>চিকিৎসার তারিখ</label>
+              <input type="date" id="f-date">
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="form-group" style="margin-bottom:12px">
+            <label>ফলোআপের সময় নির্বাচন করুন</label>
+            <div class="followup-options" id="f-fo">
+              <button class="fo-btn" onclick="selectFO2(this,'10')">১০ দিন</button>
+              <button class="fo-btn" onclick="selectFO2(this,'20')">২০ দিন</button>
+              <button class="fo-btn" onclick="selectFO2(this,'30')">১ মাস</button>
+              <button class="fo-btn" onclick="selectFO2(this,'60')">২ মাস</button>
+              <button class="fo-btn" onclick="selectFO2(this,'90')">৩ মাস</button>
+              <button class="fo-btn" onclick="selectFO2(this,'custom')">কাস্টম</button>
+            </div>
+            <input type="number" id="f-custom-days" placeholder="কাস্টম দিন সংখ্যা লিখুন" style="margin-top:8px;display:none">
+            <div class="date-result" id="f-date-result"></div>
+          </div>
+          <div class="form-group" style="margin-bottom:16px">
+            <label>বিশেষ নোট</label>
+            <textarea id="f-note" placeholder="রোগী সম্পর্কে কোনো বিশেষ তথ্য লিখুন..."></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="addPatientFull()">✅ রোগী যোগ করুন এবং ফলোআপ সেট করুন</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">রোগীর বিবরণ</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<!-- CALL LOG MODAL -->
+<div class="modal-overlay" id="call-modal-overlay" onclick="closeCallModal(event)">
+  <div class="modal" id="call-modal">
+    <div class="modal-header">
+      <div class="modal-title" id="call-modal-title">📞 কল লগ</div>
+      <button class="modal-close" onclick="closeCallModal()">✕</button>
+    </div>
+    <div class="modal-body" id="call-modal-body"></div>
+    <div class="modal-footer" id="call-modal-footer"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== STATE =====================
+let patients = JSON.parse(localStorage.getItem('bdc_patients') || '[]');
+let selectedDays = null;
+let selectedDays2 = null;
+let editPatientId = null;
+let currentFilter = 'all';
+
+// ===================== UTILS =====================
+function today() {
+  return new Date().toISOString().slice(0,10);
+}
+function addDays(dateStr, days) {
+  const d = new Date(dateStr);
+  d.setDate(d.getDate() + parseInt(days));
+  return d.toISOString().slice(0,10);
+}
+function formatBD(dateStr) {
+  if(!dateStr) return '—';
+  const d = new Date(dateStr);
+  return d.toLocaleDateString('bn-BD', {day:'2-digit',month:'long',year:'numeric'});
+}
+function compareDates(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+function save() {
+  localStorage.setItem('bdc_patients', JSON.stringify(patients));
+  renderAll();
+}
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.className = `toast ${type}`;
+  t.innerHTML = (type==='success'?'✅':'⚠️') + ' ' + msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+
+// Follow-up status
+function getStatus(p) {
+  if(!p.nextFollowup) return 'নেই';
+  const t = today();
+  if(p.followupDone) return 'done';
+  if(p.nextFollowup < t) return 'missed';
+  if(p.nextFollowup === t) return 'today';
+  return 'upcoming';
+}
+function statusBadge(status) {
+  const map = {
+    'done': '<span class="badge badge-green">✅ সম্পন্ন</span>',
+    'missed': '<span class="badge badge-red">⏰ মিস হওয়া</span>',
+    'today': '<span class="badge badge-yellow">🔔 আজ</span>',
+    'upcoming': '<span class="badge badge-blue">📅 আসছে</span>',
+    'নেই': '<span class="badge badge-gray">—</span>',
+  };
+  return map[status] || '';
+}
+
+// ===================== SECTION NAV =====================
+function showSection(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const titles = {
+    dashboard:'📊 ড্যাশবোর্ড', patients:'👥 রোগীর তালিকা',
+    followups:'📅 ফলোআপ তালিকা', today:'🔔 আজকের ফলোআপ', addpatient:'➕ নতুন রোগী যোগ'
+  };
+  document.getElementById('page-title').textContent = titles[name] || '';
+  if(name==='today') renderTodayFull();
+  if(name==='patients') renderPatientsTable(patients);
+  if(name==='followups') renderFollowupTable(patients);
+}
+
+// ===================== FOLLOW-UP SELECTION =====================
+let selectedFOBtn = null;
+function selectFO(btn, val) {
+  document.querySelectorAll('#q-fo .fo-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedDays = val;
+  const customInput = document.getElementById('q-custom-days');
+  const res = document.getElementById('q-date-result');
+  if(val === 'custom') { customInput.style.display='block'; res.style.display='none'; }
+  else {
+    customInput.style.display='none';
+    const fd = addDays(today(), val);
+    res.style.display='block';
+    res.textContent = '📅 ফলোআপ তারিখ: ' + formatBD(fd);
+  }
+}
+function selectFO2(btn, val) {
+  document.querySelectorAll('#f-fo .fo-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedDays2 = val;
+  const customInput = document.getElementById('f-custom-days');
+  const res = document.getElementById('f-date-result');
+  if(val === 'custom') { customInput.style.display='block'; res.style.display='none'; }
+  else {
+    customInput.style.display='none';
+    const fd = addDays(today(), val);
+    res.style.display='block';
+    res.textContent = '📅 ফলোআপ তারিখ: ' + formatBD(fd);
+  }
+}
+function calcFollowupDate(selectedDays, customId, baseDateStr) {
+  const base = baseDateStr || today();
+  if(!selectedDays) return null;
+  if(selectedDays === 'custom') {
+    const cv = parseInt(document.getElementById(customId).value);
+    return isNaN(cv) ? null : addDays(base, cv);
+  }
+  return addDays(base, selectedDays);
+}
+
+// ===================== QUICK ADD =====================
+function quickAdd() {
+  const name = document.getElementById('q-name').value.trim();
+  const phone = document.getElementById('q-phone').value.trim();
+  const treatment = document.getElementById('q-treatment').value.trim();
+  if(!name || !phone) { showToast('নাম ও মোবাইল নম্বর আবশ্যক!', 'warning'); return; }
+  const fd = calcFollowupDate(selectedDays, 'q-custom-days', today());
+  const p = {
+    id: genId(), name, phone, treatment, address:'',
+    treatmentDate: today(), nextFollowup: fd,
+    followupDone: false, note:'', calls: [], createdAt: today()
+  };
+  patients.unshift(p);
+  save();
+  document.getElementById('q-name').value='';
+  document.getElementById('q-phone').value='';
+  document.getElementById('q-treatment').value='';
+  document.getElementById('q-custom-days').value='';
+  document.getElementById('q-date-result').style.display='none';
+  document.querySelectorAll('#q-fo .fo-btn').forEach(b=>b.classList.remove('active'));
+  selectedDays=null;
+  showToast('রোগী সফলভাবে যোগ হয়েছে!');
+}
+
+// ===================== FULL ADD =====================
+function addPatientFull() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const address = document.getElementById('f-address').value.trim();
+  const treatment = document.getElementById('f-treatment').value;
+  const treatmentDate = document.getElementById('f-date').value || today();
+  const note = document.getElementById('f-note').value.trim();
+  if(!name || !phone) { showToast('নাম ও মোবাইল নম্বর আবশ্যক!', 'warning'); return; }
+  const fd = calcFollowupDate(selectedDays2, 'f-custom-days', treatmentDate);
+  const p = {
+    id: genId(), name, phone, address, treatment, treatmentDate,
+    nextFollowup: fd, followupDone: false, note, calls: [], createdAt: today()
+  };
+  patients.unshift(p);
+  save();
+  // Reset
+  ['f-name','f-phone','f-address','f-note'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('f-treatment').value='';
+  document.getElementById('f-date').value='';
+  document.getElementById('f-custom-days').value='';
+  document.getElementById('f-date-result').style.display='none';
+  document.querySelectorAll('#f-fo .fo-btn').forEach(b=>b.classList.remove('active'));
+  selectedDays2=null;
+  showToast('রোগী যোগ এবং ফলোআপ সেট হয়েছে! 🎉');
+  showSection('patients', document.querySelectorAll('.nav-item')[1]);
+}
+
+// ===================== RENDER ALL =====================
+function renderAll() {
+  renderStats();
+  renderDashToday();
+  renderRecentTable();
+  renderPatientsTable(patients);
+  renderFollowupTable(patients);
+  document.getElementById('today-date-label').textContent = formatBD(today());
+  document.getElementById('patient-count-badge').textContent = patients.length + ' জন';
+}
+
+function renderStats() {
+  const t = today();
+  const todayCount = patients.filter(p => p.nextFollowup === t && !p.followupDone).length;
+  const missed = patients.filter(p => p.nextFollowup && p.nextFollowup < t && !p.followupDone).length;
+  const done = patients.filter(p => p.followupDone).length;
+  document.getElementById('stat-total').textContent = patients.length;
+  document.getElementById('stat-today').textContent = todayCount;
+  document.getElementById('stat-pending').textContent = missed;
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('today-count-badge').textContent = todayCount;
+}
+
+function renderDashToday() {
+  const t = today();
+  const list = patients.filter(p => p.nextFollowup === t && !p.followupDone);
+  const el = document.getElementById('dash-today-list');
+  if(!list.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">🎉</div><div class="es-title">আজ কোনো ফলোআপ নেই</div></div>';
+    return;
+  }
+  el.innerHTML = list.slice(0,5).map(p => `
+    <div class="alert-item">
+      <div class="alert-avatar">${p.name[0]}</div>
+      <div class="alert-info">
+        <div class="alert-name">${p.name}</div>
+        <div class="alert-detail">📞 ${p.phone} · ${p.treatment||'—'}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="icon-btn green" onclick="openCallLog('${p.id}')" title="কল লগ">📞</button>
+        <button class="icon-btn blue" onclick="markDone('${p.id}')" title="সম্পন্ন">✅</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderRecentTable() {
+  const rows = patients.slice(0,8);
+  document.getElementById('recent-table').innerHTML = rows.length ? rows.map((p,i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><div class="patient-name">${p.name}</div></td>
+      <td class="patient-phone">${p.phone}</td>
+      <td>${p.treatment||'—'}</td>
+      <td>${formatBD(p.nextFollowup)}</td>
+      <td>${statusBadge(getStatus(p))}</td>
+      <td><div class="action-btns">
+        <button class="icon-btn green" onclick="openCallLog('${p.id}')" title="কল লগ">📞</button>
+        <button class="icon-btn gold" onclick="openPatientDetail('${p.id}')" title="বিস্তারিত">👁️</button>
+        <button class="icon-btn red" onclick="deletePatient('${p.id}')" title="মুছুন">🗑️</button>
+      </div></td>
+    </tr>
+  `).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--sub);padding:32px">কোনো রোগী নেই</td></tr>';
+}
+
+function renderPatientsTable(list) {
+  document.getElementById('patient-count-badge').textContent = patients.length + ' জন';
+  const tb = document.getElementById('patients-table');
+  tb.innerHTML = list.length ? list.map((p,i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><div class="patient-name">${p.name}</div></td>
+      <td class="patient-phone">${p.phone}</td>
+      <td style="font-size:13px">${p.address||'—'}</td>
+      <td>${p.treatment||'—'}</td>
+      <td>${formatBD(p.nextFollowup)}</td>
+      <td>${statusBadge(getStatus(p))}</td>
+      <td><div class="action-btns">
+        <button class="icon-btn green" onclick="openCallLog('${p.id}')" title="কল লগ">📞</button>
+        <button class="icon-btn gold" onclick="openPatientDetail('${p.id}')" title="বিস্তারিত">👁️</button>
+        <button class="icon-btn red" onclick="deletePatient('${p.id}')" title="মুছুন">🗑️</button>
+      </div></td>
+    </tr>
+  `).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--sub);padding:32px">কোনো রোগী নেই</td></tr>';
+}
+
+function renderFollowupTable(list) {
+  const t = today();
+  let filtered = [...list].filter(p => p.nextFollowup);
+  if(currentFilter==='today') filtered = filtered.filter(p => p.nextFollowup===t && !p.followupDone);
+  if(currentFilter==='missed') filtered = filtered.filter(p => p.nextFollowup<t && !p.followupDone);
+  if(currentFilter==='upcoming') filtered = filtered.filter(p => p.nextFollowup>t && !p.followupDone);
+  if(currentFilter==='done') filtered = filtered.filter(p => p.followupDone);
+  filtered.sort((a,b) => compareDates(a.nextFollowup, b.nextFollowup));
+  const tb = document.getElementById('followup-table');
+  tb.innerHTML = filtered.length ? filtered.map((p,i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><div class="patient-name">${p.name}</div></td>
+      <td class="patient-phone">${p.phone}</td>
+      <td>${formatBD(p.nextFollowup)}</td>
+      <td>${p.treatment||'—'}</td>
+      <td>${statusBadge(getStatus(p))}</td>
+      <td><div class="action-btns">
+        <button class="icon-btn green" onclick="openCallLog('${p.id}')" title="কল লগ">📞</button>
+        <button class="icon-btn blue" onclick="markDone('${p.id}')" title="সম্পন্ন">✅</button>
+        <button class="icon-btn gold" onclick="openPatientDetail('${p.id}')" title="বিস্তারিত">👁️</button>
+      </div></td>
+    </tr>
+  `).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--sub);padding:32px">কোনো ফলোআপ নেই</td></tr>';
+}
+
+function filterFollowup(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderFollowupTable(patients);
+}
+
+function renderTodayFull() {
+  const t = today();
+  const list = patients.filter(p => p.nextFollowup === t && !p.followupDone);
+  const missed = patients.filter(p => p.nextFollowup && p.nextFollowup < t && !p.followupDone);
+  const el = document.getElementById('today-full-list');
+  let html = '';
+  if(missed.length) {
+    html += `<div style="margin-bottom:12px"><span class="badge badge-red" style="margin-bottom:8px;display:inline-block">⏰ মিস হওয়া ফলোআপ (${missed.length} জন)</span>`;
+    html += missed.map(p => `
+      <div class="alert-item urgent" style="margin-bottom:8px">
+        <div class="alert-avatar" style="background:var(--danger)">${p.name[0]}</div>
+        <div class="alert-info">
+          <div class="alert-name">${p.name}</div>
+          <div class="alert-detail">📞 ${p.phone} · ফলোআপ ছিল: ${formatBD(p.nextFollowup)}</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="icon-btn green" onclick="openCallLog('${p.id}')">📞</button>
+          <button class="icon-btn blue" onclick="markDone('${p.id}')">✅</button>
+        </div>
+      </div>`).join('');
+    html += '</div><div class="divider"></div>';
+  }
+  if(list.length) {
+    html += `<span class="badge badge-yellow" style="margin-bottom:8px;display:inline-block">🔔 আজকের ফলোআপ (${list.length} জন)</span>`;
+    html += list.map(p => `
+      <div class="alert-item" style="margin-bottom:8px">
+        <div class="alert-avatar">${p.name[0]}</div>
+        <div class="alert-info">
+          <div class="alert-name">${p.name}</div>
+          <div class="alert-detail">📞 ${p.phone} · ${p.treatment||'—'}</div>
+          ${p.address ? `<div class="alert-detail">🏠 ${p.address}</div>` : ''}
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="icon-btn green" onclick="openCallLog('${p.id}')">📞</button>
+          <button class="icon-btn blue" onclick="markDone('${p.id}')">✅</button>
+        </div>
+      </div>`).join('');
+  }
+  if(!list.length && !missed.length) {
+    html = '<div class="empty-state"><div class="es-icon">🎉</div><div class="es-title">আজ কোনো ফলোআপ নেই</div><p>সকল রোগীর ফলোআপ সম্পন্ন হয়েছে!</p></div>';
+  }
+  el.innerHTML = html;
+}
+
+// ===================== ACTIONS =====================
+function markDone(id) {
+  const p = patients.find(x=>x.id===id);
+  if(!p) return;
+  p.followupDone = true;
+  save();
+  showToast('ফলোআপ সম্পন্ন হিসেবে চিহ্নিত হয়েছে!');
+  renderTodayFull();
+}
+
+function deletePatient(id) {
+  if(!confirm('এই রোগীকে মুছে ফেলতে চান?')) return;
+  patients = patients.filter(x=>x.id!==id);
+  save();
+  showToast('রোগী মুছে ফেলা হয়েছে।', 'warning');
+}
+
+function searchPatients(q) {
+  const f = q.toLowerCase();
+  const filtered = patients.filter(p =>
+    p.name.toLowerCase().includes(f) || p.phone.includes(f)
+  );
+  renderPatientsTable(filtered);
+}
+
+// ===================== CALL LOG MODAL =====================
+function openCallLog(id) {
+  const p = patients.find(x=>x.id===id);
+  if(!p) return;
+  let html = `
+    <div style="margin-bottom:16px;padding:14px;background:var(--teal-light);border-radius:10px">
+      <div style="font-weight:700;font-size:16px;color:var(--navy)">${p.name}</div>
+      <div style="font-size:14px;color:var(--sub);margin-top:4px">📞 ${p.phone} · ${p.treatment||'—'}</div>
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <label>কলের ফলাফল / কথার সারাংশ</label>
+      <textarea id="cl-note" placeholder="রোগীর সাথে কথা হলো, পরবর্তীতে কী করতে হবে..."></textarea>
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <label>পরবর্তী ফলোআপ দিতে হবে?</label>
+      <div class="followup-options" id="cl-fo">
+        <button class="fo-btn" onclick="selectCLFO(this,'0')">না, দরকার নেই</button>
+        <button class="fo-btn" onclick="selectCLFO(this,'7')">৭ দিন পরে</button>
+        <button class="fo-btn" onclick="selectCLFO(this,'10')">১০ দিন</button>
+        <button class="fo-btn" onclick="selectCLFO(this,'20')">২০ দিন</button>
+        <button class="fo-btn" onclick="selectCLFO(this,'30')">১ মাস</button>
+        <button class="fo-btn" onclick="selectCLFO(this,'60')">২ মাস</button>
+        <button class="fo-btn" onclick="selectCLFO(this,'custom')">কাস্টম</button>
+      </div>
+      <input type="number" id="cl-custom-days" placeholder="কাস্টম দিন" style="margin-top:8px;display:none">
+      <div class="date-result" id="cl-date-result"></div>
+    </div>
+    <div class="divider"></div>
+    <div style="font-weight:700;margin-bottom:10px;color:var(--navy)">📋 আগের কল লগ</div>
+    <div class="call-log">
+      ${p.calls && p.calls.length ? p.calls.map(c => `
+        <div class="call-entry">
+          <div class="call-meta">
+            <span class="call-date">📅 ${formatBD(c.date)}</span>
+            ${c.nextFollowup ? `<span class="badge badge-blue">পরবর্তী: ${formatBD(c.nextFollowup)}</span>` : '<span class="badge badge-green">ফলোআপ নেই</span>'}
+          </div>
+          <div class="call-note">${c.note||'কোনো নোট নেই'}</div>
+        </div>
+      `).join('') : '<div style="color:var(--sub);font-size:13px;text-align:center;padding:16px">এখনো কোনো কল লগ নেই</div>'}
+    </div>
+  `;
+  document.getElementById('call-modal-title').textContent = '📞 কল লগ — ' + p.name;
+  document.getElementById('call-modal-body').innerHTML = html;
+  document.getElementById('call-modal-footer').innerHTML = `
+    <button class="btn btn-outline" onclick="closeCallModal()">বন্ধ করুন</button>
+    <button class="btn btn-primary" onclick="saveCallLog('${id}')">✅ লগ সেভ করুন</button>
+  `;
+  document.getElementById('call-modal-overlay').classList.add('open');
+  window._cl_days = null;
+}
+
+let _cl_days = null;
+function selectCLFO(btn, val) {
+  document.querySelectorAll('#cl-fo .fo-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  _cl_days = val;
+  const ci = document.getElementById('cl-custom-days');
+  const dr = document.getElementById('cl-date-result');
+  if(val==='custom') { ci.style.display='block'; dr.style.display='none'; }
+  else if(val==='0') { ci.style.display='none'; dr.style.display='block'; dr.textContent='✅ পরবর্তী ফলোআপ দরকার নেই'; }
+  else {
+    ci.style.display='none';
+    const fd = addDays(today(), val);
+    dr.style.display='block';
+    dr.textContent = '📅 পরবর্তী ফলোআপ: ' + formatBD(fd);
+  }
+}
+
+function saveCallLog(id) {
+  const p = patients.find(x=>x.id===id);
+  if(!p) return;
+  const note = document.getElementById('cl-note').value.trim();
+  if(!note) { showToast('কলের সারাংশ লিখুন!', 'warning'); return; }
+  let nextFD = null;
+  if(_cl_days && _cl_days !== '0') {
+    if(_cl_days === 'custom') {
+      const cv = parseInt(document.getElementById('cl-custom-days').value);
+      if(!isNaN(cv)) nextFD = addDays(today(), cv);
+    } else {
+      nextFD = addDays(today(), _cl_days);
+    }
+  }
+  if(!p.calls) p.calls = [];
+  p.calls.unshift({ date: today(), note, nextFollowup: nextFD });
+  if(nextFD) { p.nextFollowup = nextFD; p.followupDone = false; }
+  else if(_cl_days === '0') { p.followupDone = true; }
+  save();
+  closeCallModal();
+  showToast('কল লগ সেভ হয়েছে!');
+}
+
+function closeCallModal(e) {
+  if(e && e.target !== document.getElementById('call-modal-overlay')) return;
+  document.getElementById('call-modal-overlay').classList.remove('open');
+}
+
+// ===================== PATIENT DETAIL MODAL =====================
+function openPatientDetail(id) {
+  const p = patients.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('modal-title').textContent = '👁️ রোগীর বিবরণ';
+  document.getElementById('modal-body').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+      <div><div style="font-size:12px;color:var(--sub);font-weight:600">নাম</div><div style="font-size:16px;font-weight:700;color:var(--navy)">${p.name}</div></div>
+      <div><div style="font-size:12px;color:var(--sub);font-weight:600">মোবাইল</div><div style="font-size:15px;font-weight:600">${p.phone}</div></div>
+      <div><div style="font-size:12px;color:var(--sub);font-weight:600">ঠিকানা</div><div>${p.address||'—'}</div></div>
+      <div><div style="font-size:12px;color:var(--sub);font-weight:600">চিকিৎসা</div><div>${p.treatment||'—'}</div></div>
+      <div><div style="font-size:12px;color:var(--sub);font-weight:600">চিকিৎসার তারিখ</div><div>${formatBD(p.treatmentDate)}</div></div>
+      <div><div style="font-size:12px;color:var(--sub);font-weight:600">পরবর্তী ফলোআপ</div><div>${formatBD(p.nextFollowup)}</div></div>
+    </div>
+    <div style="margin-bottom:12px"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:4px">অবস্থা</div>${statusBadge(getStatus(p))}</div>
+    ${p.note ? `<div style="background:var(--smoke);border-radius:8px;padding:12px;font-size:14px;margin-bottom:12px"><b>নোট:</b> ${p.note}</div>` : ''}
+    <div style="font-weight:700;margin-bottom:8px">ফলোআপ পুনরায় সেট করুন</div>
+    <div class="followup-options" id="detail-fo">
+      <button class="fo-btn" onclick="selectDetailFO(this,'10')">১০ দিন</button>
+      <button class="fo-btn" onclick="selectDetailFO(this,'20')">২০ দিন</button>
+      <button class="fo-btn" onclick="selectDetailFO(this,'30')">১ মাস</button>
+      <button class="fo-btn" onclick="selectDetailFO(this,'60')">২ মাস</button>
+      <button class="fo-btn" onclick="selectDetailFO(this,'custom')">কাস্টম</button>
+    </div>
+    <input type="number" id="detail-custom-days" placeholder="কাস্টম দিন" style="margin-top:8px;display:none">
+    <div class="date-result" id="detail-date-result"></div>
+  `;
+  document.getElementById('modal-footer').innerHTML = `
+    <button class="btn btn-outline" onclick="closeModal()">বন্ধ</button>
+    <button class="btn btn-primary" onclick="reschedule('${id}')">🔄 ফলোআপ রিসেট করুন</button>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  window._detail_days = null;
+}
+
+window._detail_days = null;
+function selectDetailFO(btn, val) {
+  document.querySelectorAll('#detail-fo .fo-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  window._detail_days = val;
+  const ci = document.getElementById('detail-custom-days');
+  const dr = document.getElementById('detail-date-result');
+  if(val==='custom') { ci.style.display='block'; dr.style.display='none'; }
+  else {
+    ci.style.display='none';
+    dr.style.display='block';
+    dr.textContent = '📅 নতুন ফলোআপ: ' + formatBD(addDays(today(), val));
+  }
+}
+
+function reschedule(id) {
+  const p = patients.find(x=>x.id===id);
+  if(!p || !window._detail_days) { showToast('দিন নির্বাচন করুন!','warning'); return; }
+  let fd;
+  if(window._detail_days === 'custom') {
+    const cv = parseInt(document.getElementById('detail-custom-days').value);
+    if(isNaN(cv)) { showToast('দিন সংখ্যা দিন!','warning'); return; }
+    fd = addDays(today(), cv);
+  } else { fd = addDays(today(), window._detail_days); }
+  p.nextFollowup = fd;
+  p.followupDone = false;
+  save();
+  closeModal();
+  showToast('ফলোআপ পুনরায় সেট হয়েছে!');
+}
+
+function openAddModal() { showSection('addpatient', document.querySelectorAll('.nav-item')[4]); }
+
+function closeModal(e) {
+  if(e && e.target !== document.getElementById('modal-overlay')) return;
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+// ===================== EXCEL EXPORT =====================
+function exportExcel() {
+  let csv = '\uFEFF'; // BOM for Bengali
+  csv += 'ক্রম,নাম,মোবাইল নম্বর,ঠিকানা,চিকিৎসার ধরন,চিকিৎসার তারিখ,পরবর্তী ফলোআপ,অবস্থা\n';
+  patients.forEach((p, i) => {
+    const status = getStatus(p);
+    const statusText = {done:'সম্পন্ন',missed:'মিস হওয়া',today:'আজ',upcoming:'আসছে','নেই':'নেই'}[status]||status;
+    csv += `${i+1},"${p.name}","${p.phone}","${p.address||''}","${p.treatment||''}","${p.treatmentDate||''}","${p.nextFollowup||''}","${statusText}"\n`;
+  });
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'bondhu_dental_patients.csv';
+  a.click(); URL.revokeObjectURL(url);
+  showToast('এক্সেল ফাইল ডাউনলোড হচ্ছে!');
+}
+
+// ===================== SAMPLE DATA =====================
+function loadSampleData() {
+  if(patients.length > 0) return;
+  const t = today();
+  patients = [
+    { id:genId(), name:'মো. রফিকুল ইসলাম', phone:'01711223344', address:'ঢাকা, মিরপুর', treatment:'রুট ক্যানেল', treatmentDate: addDays(t,-5), nextFollowup: t, followupDone:false, note:'', calls:[], createdAt: addDays(t,-5) },
+    { id:genId(), name:'সালমা বেগম', phone:'01819334455', address:'চট্টগ্রাম', treatment:'স্কেলিং', treatmentDate: addDays(t,-15), nextFollowup: addDays(t,5), followupDone:false, note:'', calls:[], createdAt: addDays(t,-15) },
+    { id:genId(), name:'আব্দুল করিম', phone:'01622445566', address:'সিলেট', treatment:'ক্যাপ/ক্রাউন', treatmentDate: addDays(t,-30), nextFollowup: addDays(t,-2), followupDone:false, note:'', calls:[], createdAt: addDays(t,-30) },
+    { id:genId(), name:'ফাতেমা খাতুন', phone:'01533556677', address:'রাজশাহী', treatment:'ফিলিং', treatmentDate: addDays(t,-20), nextFollowup: addDays(t,10), followupDone:true, note:'', calls:[], createdAt: addDays(t,-20) },
+    { id:genId(), name:'মো. জাহাঙ্গীর আলম', phone:'01944667788', address:'খুলনা', treatment:'ব্রেস', treatmentDate: addDays(t,-60), nextFollowup: t, followupDone:false, note:'', calls:[], createdAt: addDays(t,-60) },
+  ];
+  save();
+}
+
+// ===================== INIT =====================
+loadSampleData();
+renderAll();
+// Set today's date on the full date input
+document.getElementById('f-date').value = today();
+</script>
+</body>
+</html>
